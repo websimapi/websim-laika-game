@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>laika Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.3.1?dev",
+        "react-dom": "https://esm.sh/react-dom@18.3.1?dev",
+        "react-dom/client": "https://esm.sh/react-dom@18.3.1/client?dev",
+        "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime?dev",
+        "react/jsx-dev-runtime": "https://esm.sh/react@18.3.1/jsx-dev-runtime?dev",
+        "remotion": "https://esm.sh/remotion@4.0.350?external=react,react-dom&dev",
+        "@remotion/player": "https://esm.sh/@remotion/player@4.0.350?external=react,react-dom&dev",
+        "@remotion/gif": "https://esm.sh/@remotion/gif@4.0.350?external=react,react-dom,remotion&dev",
+        "@remotion/transitions": "https://esm.sh/@remotion/transitions@4.0.350?external=react,react-dom,remotion&dev",
+        "@websim/remotion/player": "https://esm.websim.com/@websim/remotion/player",
+        "mediabunny": "https://esm.sh/mediabunny@1.19.1"
+      }
+    }
+    </script>
+</head>
+<body>
+    <div id="main-menu">
+        <canvas id="menu-canvas"></canvas>
+        <img id="menu-logo" src="/play.gif">
+    </div>
+    <audio id="bg-music" src="/stickfight.mp3" loop preload="auto"></audio>
+    <audio id="boss-music" src="/Ken's Theme (From _Street Fighter II_)-8UXdTwHlJFY.mp3" loop preload="auto"></audio>
+
+    <div id="cloud-layer"></div>
+    <div id="crt-overlay"></div>
+    <div id="crt-overlay-ui"></div>
+
+    <div id="ui-layer">
+        <button id="replay-btn" title="Instant Replay">↺</button>
+        <div id="credits-container">
+            <span id="credits-count">0</span>
+        </div>
+        <div id="items-sidebar">
+            <div id="items-header">
+                <button id="items-toggle">◀</button>
+                <div class="sidebar-title">Items</div>
+            </div>
+            <div id="items-container">
+                <!-- Items injected by JS -->
+            </div>
+        </div>
+
+        <div id="shop-sidebar">
+            <div id="shop-header">
+                <div class="sidebar-title">Shop</div>
+                <button id="shop-toggle">➤</button>
+            </div>
+            <div id="shop-container">
+                <div id="shop-core" class="shop-section">
+                    <!-- Core Buttons injected by JS -->
+                </div>
+                <div id="shop-separator"></div>
+                <div id="shop-special" class="shop-section">
+                    <div class="section-label">Special Balls</div>
+                    <div id="special-grid">
+                        <!-- Special Buttons injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="intro-overlay">
+        <img id="intro-img" src="/intro.png">
+        <div id="intro-text-container">
+            <div id="intro-text"></div>
+        </div>
+    </div>
+
+    <div id="ending-overlay">
+        <div id="ending-flash"></div>
+        <img id="ending-extra-sprite" src="/ball10-idle.png">
+        <img id="ending-sprite" src="/ball1-idle.png">
+        <div id="ending-text-container">
+            <div id="ending-text"></div>
+        </div>
+    </div>
+
+    <div id="boss-layer">
+        <div id="boss-ui">
+            <div id="boss-hp-bar"><div id="boss-hp-fill"></div></div>
+            <div id="boss-name">RANG, THE CONSUMER</div>
+        </div>
+        <canvas id="boss-canvas"></canvas>
+        <div id="player-ui">
+            <div id="player-hp-bar"><div id="player-hp-fill"></div></div>
+        </div>
+    </div>
+
+    <div id="tutorial-container">
+        <div id="tutorial-bubble"></div>
+        <img id="tutorial-sprite" src="/ball1-idle.png">
+    </div>
+
+    <canvas id="bg-canvas"></canvas>
+    <canvas id="canvas"></canvas>
+    <div id="replay-overlay">
+        <div id="replay-root"></div>
+        <button id="close-replay">✖</button>
+    </div>
+    <script type="module" src="menu.js"></script>
+    <script type="module" src="app.js"></script>
+    <script type="module" src="intro.js"></script>
+    <script type="module" src="replay_app.jsx"></script>
+    <script type="module" src="cheat.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
+
